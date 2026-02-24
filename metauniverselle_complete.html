@@ -1,0 +1,2472 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meta Universelle - Développement Logiciel & Matériel Informatique au Maroc</title>
+    <meta name="description" content="Meta Universelle, en partenariat avec Muntadaa, spécialisée dans le développement de logiciels sur mesure et la vente de matériel informatique de qualité. Solutions technologiques fiables et évolutives.">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css">
+    <link rel="icon" href="images/metalogo.png">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --dark-blue: #1e3a8a;
+            --sky-blue: #3b82f6;
+            --light-blue: #60a5fa;
+            --pale-blue: #dbeafe;
+            --white: #ffffff;
+            --text-dark: #1e293b;
+            --text-light: #64748b;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        header {
+            background: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        .logo img {
+            height: 50px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--sky-blue);
+        }
+
+        .cta-button {
+            background: linear-gradient(135deg, var(--dark-blue), var(--sky-blue));
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(59, 130, 246, 0.3);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--dark-blue) 0%, var(--sky-blue) 100%);
+            color: white;
+            padding: 120px 2rem 80px;
+            position: relative;
+            overflow: hidden;
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="rgba(255,255,255,0.1)" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,112C672,96,768,96,864,112C960,128,1056,160,1152,160C1248,160,1344,128,1392,112L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') no-repeat bottom;
+            background-size: cover;
+            opacity: 0.5;
+        }
+
+        /* Space Particles */
+        .particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .particle {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            opacity: 0;
+            animation: float-particle 15s infinite;
+        }
+
+        .particle:nth-child(1) {
+            width: 3px;
+            height: 3px;
+            left: 10%;
+            animation-delay: 0s;
+            animation-duration: 12s;
+        }
+
+        .particle:nth-child(2) {
+            width: 2px;
+            height: 2px;
+            left: 20%;
+            animation-delay: 2s;
+            animation-duration: 15s;
+        }
+
+        .particle:nth-child(3) {
+            width: 4px;
+            height: 4px;
+            left: 30%;
+            animation-delay: 4s;
+            animation-duration: 10s;
+        }
+
+        .particle:nth-child(4) {
+            width: 2px;
+            height: 2px;
+            left: 40%;
+            animation-delay: 1s;
+            animation-duration: 14s;
+        }
+
+        .particle:nth-child(5) {
+            width: 3px;
+            height: 3px;
+            left: 50%;
+            animation-delay: 3s;
+            animation-duration: 13s;
+        }
+
+        .particle:nth-child(6) {
+            width: 2px;
+            height: 2px;
+            left: 60%;
+            animation-delay: 5s;
+            animation-duration: 11s;
+        }
+
+        .particle:nth-child(7) {
+            width: 4px;
+            height: 4px;
+            left: 70%;
+            animation-delay: 2.5s;
+            animation-duration: 16s;
+        }
+
+        .particle:nth-child(8) {
+            width: 2px;
+            height: 2px;
+            left: 80%;
+            animation-delay: 4.5s;
+            animation-duration: 12s;
+        }
+
+        .particle:nth-child(9) {
+            width: 3px;
+            height: 3px;
+            left: 90%;
+            animation-delay: 1.5s;
+            animation-duration: 14s;
+        }
+
+        .particle:nth-child(10) {
+            width: 2px;
+            height: 2px;
+            left: 15%;
+            animation-delay: 3.5s;
+            animation-duration: 13s;
+        }
+
+        .particle:nth-child(11) {
+            width: 3px;
+            height: 3px;
+            left: 25%;
+            animation-delay: 0.5s;
+            animation-duration: 15s;
+        }
+
+        .particle:nth-child(12) {
+            width: 2px;
+            height: 2px;
+            left: 35%;
+            animation-delay: 2.8s;
+            animation-duration: 11s;
+        }
+
+        .particle:nth-child(13) {
+            width: 4px;
+            height: 4px;
+            left: 45%;
+            animation-delay: 4.2s;
+            animation-duration: 14s;
+        }
+
+        .particle:nth-child(14) {
+            width: 2px;
+            height: 2px;
+            left: 55%;
+            animation-delay: 1.8s;
+            animation-duration: 12s;
+        }
+
+        .particle:nth-child(15) {
+            width: 3px;
+            height: 3px;
+            left: 65%;
+            animation-delay: 3.2s;
+            animation-duration: 16s;
+        }
+
+        .particle:nth-child(16) {
+            width: 2px;
+            height: 2px;
+            left: 75%;
+            animation-delay: 0.8s;
+            animation-duration: 13s;
+        }
+
+        .particle:nth-child(17) {
+            width: 4px;
+            height: 4px;
+            left: 85%;
+            animation-delay: 2.2s;
+            animation-duration: 15s;
+        }
+
+        .particle:nth-child(18) {
+            width: 2px;
+            height: 2px;
+            left: 95%;
+            animation-delay: 4.8s;
+            animation-duration: 11s;
+        }
+
+        .particle:nth-child(19) {
+            width: 3px;
+            height: 3px;
+            left: 5%;
+            animation-delay: 1.2s;
+            animation-duration: 14s;
+        }
+
+        .particle:nth-child(20) {
+            width: 2px;
+            height: 2px;
+            left: 48%;
+            animation-delay: 3.8s;
+            animation-duration: 12s;
+        }
+
+        @keyframes float-particle {
+            0% {
+                transform: translateY(100vh) scale(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) scale(1);
+                opacity: 0;
+            }
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            width: 100%;
+        }
+
+        .hero-left {
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 1.5rem;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 0.5rem 1.25rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            width: fit-content;
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        .badge-icon {
+            font-size: 1.2rem;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            margin: 0;
+            font-weight: 800;
+            line-height: 1.2;
+            animation: fadeInUp 0.6s ease forwards;
+            animation-delay: 0.1s;
+            opacity: 0;
+        }
+
+        .highlight-text {
+            background: linear-gradient(135deg, #fbbf24, #f59e0b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-description {
+            font-size: 1.2rem;
+            opacity: 0.95;
+            line-height: 1.8;
+            margin: 0;
+            animation: fadeInUp 0.6s ease forwards;
+            animation-delay: 0.2s;
+            opacity: 0;
+        }
+
+        .hero-features {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            animation: fadeInUp 0.6s ease forwards;
+            animation-delay: 0.3s;
+            opacity: 0;
+        }
+
+        .hero-feature-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        .hero-feature-item i {
+            font-size: 1.5rem;
+            color: #fbbf24;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 2rem;
+            margin-top: 1rem;
+            animation: fadeInUp 0.6s ease forwards;
+            animation-delay: 0.5s;
+            opacity: 0;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            line-height: 1;
+            background: linear-gradient(135deg, #fbbf24, #f59e0b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            opacity: 0.9;
+            margin-top: 0.25rem;
+        }
+
+        .hero-right {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .services-showcase {
+            width: 100%;
+            max-width: 550px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .service-box {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.4);
+            border-radius: 16px;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            opacity: 0;
+            animation: fadeInUp 0.6s ease forwards;
+            min-height: 140px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .service-box:nth-child(1) {
+            animation-delay: 0.1s;
+        }
+
+        .service-box:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .service-box:nth-child(3) {
+            animation-delay: 0.3s;
+        }
+
+        .service-box:nth-child(4) {
+            animation-delay: 0.4s;
+        }
+
+        .service-box:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+        }
+
+        .service-box-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+
+        .service-box:hover .service-box-icon {
+            transform: scale(1.2) rotate(5deg);
+        }
+
+        .service-box h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: white;
+        }
+
+        .service-box p {
+            font-size: 0.95rem;
+            opacity: 0.9;
+            margin: 0;
+            color: white;
+        }
+
+        .logo-showcase {
+            grid-column: 1 / -1;
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(15px);
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            border-radius: 16px;
+            padding: 1.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            animation: fadeInUp 0.6s ease forwards;
+            animation-delay: 0.5s;
+        }
+
+        .logo-showcase img {
+            width: 180px;
+            height: auto;
+            object-fit: contain;
+            filter: brightness(0) invert(1);
+            transition: transform 0.3s ease;
+        }
+
+        .logo-showcase:hover img {
+            transform: scale(1.1);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.6s ease forwards;
+            animation-delay: 0.4s;
+            opacity: 0;
+        }
+
+        .btn-primary {
+            background: white;
+            color: var(--dark-blue);
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            padding: 1rem 2rem;
+            border: 2px solid white;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.3s;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: var(--dark-blue);
+        }
+
+        /* Partnership Badge */
+        .partnership {
+            background: var(--pale-blue);
+            padding: 1rem 2rem;
+            text-align: center;
+            font-weight: 600;
+            color: var(--dark-blue);
+        }
+
+        /* Services Section */
+        .services {
+            padding: 100px 2rem;
+            background: linear-gradient(180deg, #ffffff 0%, #f8fafc 50%, #ffffff 100%);
+            position: relative;
+        }
+
+        .services::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--sky-blue), transparent);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 4rem;
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-size: 2.8rem;
+            background: linear-gradient(135deg, var(--dark-blue), var(--sky-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .section-title p {
+            font-size: 1.3rem;
+            color: var(--text-light);
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -1.5rem;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--dark-blue), var(--sky-blue));
+            border-radius: 2px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+            margin-top: 4rem;
+        }
+
+        .service-card {
+            background: white;
+            padding: 3rem 2.5rem;
+            border-radius: 24px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid rgba(59, 130, 246, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--dark-blue), var(--sky-blue));
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .service-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 25px 50px rgba(59, 130, 246, 0.25);
+            border-color: rgba(59, 130, 246, 0.3);
+        }
+
+        .service-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--dark-blue), var(--sky-blue));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 2rem;
+            font-size: 2.5rem;
+            color: white;
+            box-shadow: 0 8px 20px rgba(59, 130, 246, 0.3);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .service-icon::after {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            background: linear-gradient(135deg, var(--sky-blue), var(--dark-blue));
+            border-radius: 20px;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .service-card:hover .service-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .service-card:hover .service-icon::after {
+            opacity: 1;
+        }
+
+        .service-card h3 {
+            font-size: 1.6rem;
+            color: var(--dark-blue);
+            margin-bottom: 1.25rem;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        .service-card p {
+            color: var(--text-light);
+            line-height: 1.9;
+            font-size: 1.05rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-card ul {
+            margin-top: 1.5rem !important;
+            padding-left: 0;
+            list-style: none;
+        }
+
+        .service-card ul li {
+            color: var(--text-light) !important;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid rgba(59, 130, 246, 0.1);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .service-card ul li:last-child {
+            border-bottom: none;
+        }
+
+        .service-card:hover ul li {
+            color: var(--text-dark) !important;
+            padding-left: 10px;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 100px 2rem;
+            background: linear-gradient(135deg, #dbeafe 0%, #f8fafc 50%, #ffffff 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .features::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .features::after {
+            content: '';
+            position: absolute;
+            bottom: -50%;
+            left: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(30, 58, 138, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2.5rem;
+            margin-top: 4rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .feature-item {
+            background: white;
+            text-align: center;
+            padding: 3rem 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid rgba(59, 130, 246, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(59, 130, 246, 0.05), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .feature-item:hover::before {
+            left: 100%;
+        }
+
+        .feature-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(59, 130, 246, 0.2);
+            border-color: rgba(59, 130, 246, 0.3);
+        }
+
+        .feature-icon {
+            width: 90px;
+            height: 90px;
+            background: linear-gradient(135deg, var(--dark-blue), var(--sky-blue));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2.8rem;
+            box-shadow: 0 10px 25px rgba(59, 130, 246, 0.3);
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .feature-icon::after {
+            content: '';
+            position: absolute;
+            inset: -5px;
+            background: linear-gradient(135deg, var(--sky-blue), var(--light-blue));
+            border-radius: 50%;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .feature-item:hover .feature-icon {
+            transform: scale(1.15) rotate(10deg);
+            box-shadow: 0 15px 35px rgba(59, 130, 246, 0.4);
+        }
+
+        .feature-item:hover .feature-icon::after {
+            opacity: 1;
+        }
+
+        .feature-item h4 {
+            font-size: 1.4rem;
+            color: var(--dark-blue);
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .feature-item p {
+            color: var(--text-light);
+            line-height: 1.8;
+            font-size: 1.05rem;
+        }
+
+        .feature-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--dark-blue), var(--sky-blue));
+            color: white;
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-top: 1rem;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.4s ease;
+        }
+
+        .feature-item:hover .feature-badge {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Muntadaa Partnership Section */
+        .muntadaa-section {
+            padding: 100px 2rem;
+            background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .muntadaa-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .muntadaa-section::after {
+            content: '';
+            position: absolute;
+            bottom: -50%;
+            left: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .muntadaa-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .muntadaa-left {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .muntadaa-illustration {
+            position: relative;
+            width: 400px;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .illustration-circle {
+            position: absolute;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .main-circle {
+            width: 200px;
+            height: 200px;
+            background: white;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            z-index: 2;
+            animation: pulse-main 3s ease-in-out infinite;
+        }
+
+        @keyframes pulse-main {
+            0%, 100% {
+                transform: scale(1);
+                box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            }
+            50% {
+                transform: scale(1.05);
+                box-shadow: 0 25px 70px rgba(0, 0, 0, 0.4);
+            }
+        }
+
+        .muntadaa-logo-center {
+            width: 140px;
+            height: auto;
+            display: block;
+        }
+
+        .orbit-icon {
+            width: 70px;
+            height: 70px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            animation: float-orbit 3s ease-in-out infinite;
+        }
+
+        .orbit-icon .service-logo {
+            width: 40px;
+            height: 40px;
+            object-fit: contain;
+        }
+
+        @keyframes float-orbit {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .orbit-1 {
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: orbit-1-move 8s linear infinite;
+        }
+
+        .orbit-2 {
+            top: 50%;
+            right: 0;
+            transform: translateY(-50%);
+            animation: orbit-2-move 8s linear infinite;
+        }
+
+        .orbit-3 {
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: orbit-3-move 8s linear infinite;
+        }
+
+        .orbit-4 {
+            top: 50%;
+            left: 0;
+            transform: translateY(-50%);
+            animation: orbit-4-move 8s linear infinite;
+        }
+
+        @keyframes orbit-1-move {
+            0%, 100% {
+                top: 0;
+                left: 50%;
+                transform: translateX(-50%);
+            }
+            25% {
+                top: 50%;
+                left: 100%;
+                transform: translate(-50%, -50%);
+            }
+            50% {
+                top: 100%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+            }
+            75% {
+                top: 50%;
+                left: 0%;
+                transform: translate(-50%, -50%);
+            }
+        }
+
+        @keyframes orbit-2-move {
+            0%, 100% {
+                top: 50%;
+                right: 0;
+                transform: translateY(-50%);
+            }
+            25% {
+                top: 100%;
+                right: 50%;
+                transform: translate(50%, -50%);
+            }
+            50% {
+                top: 50%;
+                right: 100%;
+                transform: translateY(-50%);
+            }
+            75% {
+                top: 0%;
+                right: 50%;
+                transform: translate(50%, 0%);
+            }
+        }
+
+        @keyframes orbit-3-move {
+            0%, 100% {
+                bottom: 0;
+                left: 50%;
+                transform: translateX(-50%);
+            }
+            25% {
+                bottom: 50%;
+                left: 0%;
+                transform: translate(0%, 50%);
+            }
+            50% {
+                bottom: 100%;
+                left: 50%;
+                transform: translate(-50%, 50%);
+            }
+            75% {
+                bottom: 50%;
+                left: 100%;
+                transform: translate(-100%, 50%);
+            }
+        }
+
+        @keyframes orbit-4-move {
+            0%, 100% {
+                top: 50%;
+                left: 0;
+                transform: translateY(-50%);
+            }
+            25% {
+                top: 0%;
+                left: 50%;
+                transform: translate(-50%, 0%);
+            }
+            50% {
+                top: 50%;
+                left: 100%;
+                transform: translate(-100%, -50%);
+            }
+            75% {
+                top: 100%;
+                left: 50%;
+                transform: translate(-50%, -100%);
+            }
+        }
+
+        .muntadaa-right h2 {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .muntadaa-right h3 {
+            color: white;
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .muntadaa-right > p {
+            color: rgba(255, 255, 255, 0.95);
+            font-size: 1.15rem;
+            line-height: 1.8;
+            margin-bottom: 2.5rem;
+        }
+
+        .muntadaa-features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .muntadaa-feature {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem 1rem;
+            border-radius: 15px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .muntadaa-feature:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateY(-5px);
+        }
+
+        .muntadaa-feature .feature-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 0.5rem;
+        }
+
+        .muntadaa-feature p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 0.95rem;
+            margin: 0;
+        }
+
+        .muntadaa-services {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            margin-bottom: 2rem;
+        }
+
+        .muntadaa-services h4 {
+            color: white;
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+
+        .muntadaa-services ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .muntadaa-services li {
+            color: rgba(255, 255, 255, 0.95);
+            font-size: 1.05rem;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .muntadaa-services li:last-child {
+            border-bottom: none;
+        }
+
+        .muntadaa-services li:hover {
+            padding-left: 10px;
+            color: white;
+        }
+
+        .check-icon {
+            display: inline-block;
+            width: 24px;
+            height: 24px;
+            background: white;
+            color: #ff6b35;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 24px;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .muntadaa-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: white;
+            color: #ff6b35;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .muntadaa-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+            background: #fff;
+        }
+
+        .muntadaa-btn i {
+            transition: transform 0.3s ease;
+        }
+
+        .muntadaa-btn:hover i {
+            transform: translateX(5px);
+        }
+
+        @media (max-width: 968px) {
+            .muntadaa-content {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .muntadaa-illustration {
+                width: 300px;
+                height: 300px;
+                margin: 0 auto;
+            }
+
+            .main-circle {
+                width: 150px;
+                height: 150px;
+            }
+
+            .muntadaa-logo-center {
+                width: 100px;
+            }
+
+            .orbit-icon {
+                width: 50px;
+                height: 50px;
+                font-size: 1.5rem;
+            }
+
+            .muntadaa-features {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .muntadaa-right h3 {
+                font-size: 2rem;
+            }
+        }
+
+        /* Products Section */
+        .products {
+            padding: 100px 2rem;
+            background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .products::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="rgba(59,130,246,0.1)" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,112C672,96,768,96,864,112C960,128,1056,160,1152,160C1248,160,1344,128,1392,112L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') no-repeat bottom;
+            background-size: cover;
+            opacity: 0.3;
+        }
+
+        .products .section-title h2 {
+            color: white;
+            background: none;
+            -webkit-text-fill-color: white;
+        }
+
+        .products .section-title p {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .products .section-title::after {
+            background: linear-gradient(90deg, var(--sky-blue), var(--light-blue));
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            margin-top: 4rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .product-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 2.5rem 2rem;
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.2) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .product-card:hover::before {
+            opacity: 1;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(96, 165, 250, 0.5);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 180px;
+            object-fit: contain;
+            margin-bottom: 1.5rem;
+            transition: transform 0.4s ease;
+            filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.3));
+        }
+
+        .product-card:hover .product-image {
+            transform: scale(1.1);
+        }
+
+        .product-card i {
+            font-size: 4rem;
+            color: var(--light-blue);
+            margin-bottom: 1.5rem;
+            display: block;
+            transition: all 0.4s ease;
+        }
+
+        .product-card:hover i {
+            transform: scale(1.2) rotate(5deg);
+            color: white;
+        }
+
+        .product-card h4 {
+            font-size: 1.4rem;
+            color: white;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .product-card p {
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.8;
+            font-size: 1.05rem;
+        }
+
+        /* Why Choose Us */
+        .why-choose {
+            padding: 100px 2rem;
+            background: linear-gradient(180deg, #ffffff 0%, #f8fafc 50%, #ffffff 100%);
+            position: relative;
+        }
+
+        .why-choose .section-title h2 {
+            background: linear-gradient(135deg, var(--dark-blue), var(--sky-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .why-choose .section-title p {
+            color: var(--text-light);
+        }
+
+        .why-choose .section-title::after {
+            background: linear-gradient(90deg, var(--dark-blue), var(--sky-blue));
+        }
+
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2.5rem;
+            margin-top: 4rem;
+        }
+
+        .why-item {
+            text-align: center;
+            padding: 3rem 2rem;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid rgba(59, 130, 246, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .why-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--dark-blue), var(--sky-blue));
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .why-item:hover::before {
+            transform: scaleX(1);
+        }
+
+        .why-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(59, 130, 246, 0.2);
+            border-color: rgba(59, 130, 246, 0.3);
+        }
+
+        .why-number {
+            font-size: 4rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--dark-blue), var(--sky-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1.5rem;
+            line-height: 1;
+            transition: transform 0.4s ease;
+        }
+
+        .why-item:hover .why-number {
+            transform: scale(1.1);
+        }
+
+        .why-item h4 {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: var(--dark-blue);
+            font-weight: 700;
+        }
+
+        .why-item p {
+            color: var(--text-light);
+            font-size: 1.05rem;
+            line-height: 1.6;
+        }
+
+        .stat-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--dark-blue), var(--sky-blue));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2.5rem;
+            box-shadow: 0 10px 25px rgba(59, 130, 246, 0.3);
+            transition: all 0.4s ease;
+        }
+
+        .why-item:hover .stat-icon {
+            transform: scale(1.1) rotate(10deg);
+            box-shadow: 0 15px 35px rgba(59, 130, 246, 0.4);
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 80px 2rem;
+            background: linear-gradient(135deg, var(--sky-blue), var(--dark-blue));
+            color: white;
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .cta-section p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 80px 2rem;
+            background: white;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .contact-item i {
+            font-size: 2rem;
+            color: var(--sky-blue);
+            margin-top: 0.25rem;
+        }
+
+        .contact-item h4 {
+            color: var(--dark-blue);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-blue);
+            color: white;
+            padding: 3rem 2rem 1rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: var(--light-blue);
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.7);
+        }
+
+        /* Modal Styles */
+        .modal-backdrop {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 9999;
+            backdrop-filter: blur(8px);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-backdrop.show {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-dialog {
+            position: relative;
+            max-width: 900px;
+            width: 90%;
+            margin: 20px;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            position: relative;
+            animation: slideIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9) translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 40px;
+            height: 40px;
+            background: rgba(30, 58, 138, 0.1);
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--dark-blue);
+            transition: all 0.3s;
+            z-index: 10;
+        }
+
+        .modal-close:hover {
+            background: var(--dark-blue);
+            color: white;
+            transform: rotate(90deg);
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, var(--pale-blue), white);
+            padding: 3rem 3rem 2rem;
+            text-align: center;
+            border-radius: 24px 24px 0 0;
+        }
+
+        .modal-header h2 {
+            color: var(--dark-blue);
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+
+        .modal-header p {
+            color: var(--text-light);
+            font-size: 1.1rem;
+        }
+
+        .modal-body {
+            padding: 2rem 3rem 3rem;
+        }
+
+        .google-form-container {
+            width: 100%;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .google-form-container iframe {
+            width: 100%;
+            min-height: 600px;
+            border: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .hero-left {
+                text-align: center;
+                align-items: center;
+            }
+
+            .hero-badge {
+                font-size: 0.8rem;
+                padding: 0.4rem 1rem;
+            }
+
+            .hero-title {
+                font-size: 2rem;
+            }
+
+            .hero-description {
+                font-size: 1rem;
+            }
+
+            .hero-features {
+                align-items: center;
+            }
+
+            .hero-feature-item {
+                font-size: 0.9rem;
+            }
+
+            .hero-feature-item i {
+                font-size: 1.2rem;
+            }
+
+            .hero-stats {
+                gap: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .stat-number {
+                font-size: 2rem;
+            }
+
+            .stat-label {
+                font-size: 0.75rem;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .services-showcase {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+                max-width: 100%;
+            }
+
+            .service-box {
+                padding: 1.5rem 1rem;
+            }
+
+            .service-box-icon {
+                font-size: 2.5rem;
+            }
+
+            .service-box h3 {
+                font-size: 1rem;
+            }
+
+            .service-box p {
+                font-size: 0.85rem;
+            }
+
+            .logo-showcase {
+                padding: 1.5rem;
+            }
+
+            .logo-showcase img {
+                width: 120px;
+            }
+
+            .section-title h2 {
+                font-size: 2rem;
+            }
+
+            .services-grid,
+            .features-grid,
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-dialog {
+                width: 95%;
+                margin: 10px;
+            }
+
+            .modal-header {
+                padding: 2rem 1.5rem 1.5rem;
+            }
+
+            .modal-header h2 {
+                font-size: 1.8rem;
+            }
+
+            .modal-body {
+                padding: 1.5rem;
+            }
+
+            .google-form-container iframe {
+                min-height: 500px;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .service-card,
+        .feature-item,
+        .product-card {
+            animation: fadeInUp 0.6s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">
+                <img src="images/metalogo.png" alt="Meta Universelle">
+            </div>
+            <ul class="nav-links">
+                <li><a href="#accueil">Accueil</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#produits">Produits</a></li>
+                <li><a href="#apropos">À Propos</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <a href="#" class="cta-button" onclick="openContactModal(event)">Demander un Devis</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="accueil">
+        <!-- Animated Space Particles -->
+        <div class="particles">
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+        </div>
+        <div class="hero-content">
+            <div class="hero-left">
+                <div class="hero-badge">
+                    <span class="badge-icon">🚀</span>
+                    <span>Innovation & Excellence</span>
+                </div>
+                <h1 class="hero-title">
+                    Transformez Votre <span class="highlight-text">Vision Digitale</span> en Réalité
+                </h1>
+                <p class="hero-description">
+                    Solutions technologiques complètes : développement logiciel sur mesure, matériel informatique professionnel et expertise Odoo. En partenariat avec <strong>Muntadaa</strong>, leader marocain des solutions digitales.
+                </p>
+                <div class="hero-features">
+                    <div class="hero-feature-item">
+                        <i class="ri-check-double-line"></i>
+                        <span>Solutions personnalisées</span>
+                    </div>
+                    <div class="hero-feature-item">
+                        <i class="ri-check-double-line"></i>
+                        <span>Support technique 24/7</span>
+                    </div>
+                    <div class="hero-feature-item">
+                        <i class="ri-check-double-line"></i>
+                        <span>Expertise certifiée</span>
+                    </div>
+                </div>
+                <div class="hero-buttons">
+                    <a href="#services" class="btn-primary">
+                        <i class="ri-rocket-line"></i> Découvrir Nos Services
+                    </a>
+                    <a href="#" class="btn-secondary" onclick="openContactModal(event)">
+                        <i class="ri-message-3-line"></i> Nous Contacter
+                    </a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">500+</div>
+                        <div class="stat-label">Clients Satisfaits</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">15+</div>
+                        <div class="stat-label">Années d'Expérience</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">99%</div>
+                        <div class="stat-label">Taux de Satisfaction</div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-right">
+                <div class="services-showcase">
+                    <div class="service-box">
+                        <span class="service-box-icon">💻</span>
+                        <h3>Développement Logiciel</h3>
+                        <p>Solutions sur mesure</p>
+                    </div>
+                    <div class="service-box">
+                        <span class="service-box-icon">🖥️</span>
+                        <h3>Matériel Informatique</h3>
+                        <p>Équipements professionnels</p>
+                    </div>
+                    <div class="service-box">
+                        <span class="service-box-icon">🛡️</span>
+                        <h3>Support Technique</h3>
+                        <p>Assistance 24/7</p>
+                    </div>
+                    <div class="service-box">
+                        <span class="service-box-icon">⚡</span>
+                        <h3>Performance</h3>
+                        <p>Solutions optimisées</p>
+                    </div>
+                    <div class="logo-showcase">
+                        <img src="images/metalogo.png" alt="Meta Universelle">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Partnership Badge -->
+    <div class="partnership">
+        <p>🤝 En partenariat stratégique avec <img src="images/logo-orange.png" alt="Muntadaa" style="height: 30px; vertical-align: middle; margin: 0 8px;"> - Leader des solutions digitales au Maroc</p>
+    </div>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-title">
+                <h2>Nos Services Principaux</h2>
+                <p>Des solutions technologiques complètes pour accompagner votre transformation digitale</p>
+            </div>
+
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="ri-code-box-line"></i>
+                    </div>
+                    <h3>Développement Logiciel Sur Mesure</h3>
+                    <p>Nous concevons et développons des applications web, mobiles et desktop adaptées à vos besoins spécifiques. Notre expertise couvre les technologies modernes : React, Angular, Node.js, Python, Java, et plus encore.</p>
+                    <ul style="margin-top: 1rem; color: var(--text-light); text-align: left;">
+                        <li>✓ Applications Web Responsives</li>
+                        <li>✓ Applications Mobiles iOS & Android</li>
+                        <li>✓ Logiciels de Gestion d'Entreprise</li>
+                        <li>✓ Intégration API & Services Cloud</li>
+                    </ul>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="ri-computer-line"></i>
+                    </div>
+                    <h3>Vente de Matériel Informatique</h3>
+                    <p>Nous proposons une large gamme de matériel informatique professionnel de qualité supérieure, sélectionné auprès des meilleurs fabricants pour garantir performance et durabilité.</p>
+                    <ul style="margin-top: 1rem; color: var(--text-light); text-align: left;">
+                        <li>✓ Ordinateurs & Serveurs</li>
+                        <li>✓ Périphériques & Accessoires</li>
+                        <li>✓ Équipements Réseau</li>
+                        <li>✓ Solutions de Stockage</li>
+                    </ul>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="ri-shield-check-line"></i>
+                    </div>
+                    <h3>Maintenance & Support Technique</h3>
+                    <p>Notre équipe d'experts assure la maintenance préventive et corrective de vos systèmes informatiques pour garantir leur disponibilité et performance optimale.</p>
+                    <ul style="margin-top: 1rem; color: var(--text-light); text-align: left;">
+                        <li>✓ Support Technique 24/7</li>
+                        <li>✓ Maintenance Préventive</li>
+                        <li>✓ Sécurité & Sauvegardes</li>
+                        <li>✓ Mises à Jour & Optimisation</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>Pourquoi Choisir Meta Universelle ?</h2>
+                <p>Notre engagement pour votre réussite digitale</p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-item">
+                    <div class="feature-icon">🎯</div>
+                    <h4>Solutions Fiables</h4>
+                    <p>Technologies éprouvées et architecture robuste garantissant la stabilité et la fiabilité de vos systèmes informatiques. Nous utilisons des frameworks modernes et des pratiques de développement éprouvées pour assurer la pérennité de vos solutions.</p>
+                    <span class="feature-badge">99.9% Uptime</span>
+                </div>
+
+                <div class="feature-item">
+                    <div class="feature-icon">🚀</div>
+                    <h4>Évolutivité</h4>
+                    <p>Nos solutions sont conçues pour grandir avec votre entreprise. Architecture modulaire et scalable permettant d'ajouter facilement de nouvelles fonctionnalités et de supporter une croissance importante de votre activité sans refonte majeure.</p>
+                    <span class="feature-badge">Scalable à l'infini</span>
+                </div>
+
+                <div class="feature-item">
+                    <div class="feature-icon">🔒</div>
+                    <h4>Sécurité Garantie</h4>
+                    <p>Protection maximale de vos données sensibles avec chiffrement avancé, authentification multi-facteurs, sauvegardes automatiques et conformité aux normes internationales. Votre sécurité est notre priorité absolue.</p>
+                    <span class="feature-badge">Certifié Sécurisé</span>
+                </div>
+
+                <div class="feature-item">
+                    <div class="feature-icon">⚡</div>
+                    <h4>Performance Optimale</h4>
+                    <p>Optimisation continue et monitoring en temps réel pour garantir des performances exceptionnelles. Code optimisé, infrastructure cloud performante et CDN global pour une expérience utilisateur fluide et rapide.</p>
+                    <span class="feature-badge">Ultra Rapide</span>
+                </div>
+
+                <div class="feature-item">
+                    <div class="feature-icon">🤝</div>
+                    <h4>Accompagnement Expert</h4>
+                    <p>Équipe technique dédiée disponible pour vous accompagner à chaque étape de votre projet. Formation complète, documentation détaillée et support réactif pour assurer votre autonomie et votre réussite.</p>
+                    <span class="feature-badge">Support 24/7</span>
+                </div>
+
+                <div class="feature-item">
+                    <div class="feature-icon">💼</div>
+                    <h4>Partenariat Muntadaa</h4>
+                    <p>Bénéficiez de l'expertise reconnue de Muntadaa, leader marocain des solutions digitales. Accès à un écosystème complet de services, technologies de pointe et réseau de partenaires pour maximiser votre transformation digitale.</p>
+                    <span class="feature-badge">Leader Digital</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Muntadaa Partnership Section -->
+    <section class="muntadaa-section">
+        <div class="container">
+            <div class="muntadaa-content">
+                <div class="muntadaa-left">
+                    <div class="muntadaa-illustration">
+                        <div class="illustration-circle main-circle">
+                            <img src="images/logo-orange.png" alt="Muntadaa" class="muntadaa-logo-center">
+                        </div>
+                        <div class="illustration-circle orbit-1">
+                            <div class="orbit-icon"><img src="images/qualiso.png" alt="Odoo" class="service-logo"></div>
+                        </div>
+                        <div class="illustration-circle orbit-2">
+                            <div class="orbit-icon"><img src="images/edu.png" alt="Education" class="service-logo"></div>
+                        </div>
+                        <div class="illustration-circle orbit-3">
+                            <div class="orbit-icon"><img src="images/travel.png" alt="Travel" class="service-logo"></div>
+                        </div>
+                        <div class="illustration-circle orbit-4">
+                            <div class="orbit-icon"><img src="images/diafa.png" alt="Diafa" class="service-logo"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="muntadaa-right">
+                    <h2>Notre Partenaire Stratégique</h2>
+                    <h3>Muntadaa - Leader des Solutions Digitales au Maroc</h3>
+                    <p>Meta Universelle est fière de collaborer avec <strong>Muntadaa</strong>, le partenaire officiel Odoo au Maroc et leader incontesté des solutions digitales. Cette alliance stratégique nous permet d'offrir à nos clients un écosystème complet de services technologiques de pointe.</p>
+                    
+                    <div class="muntadaa-features">
+                        <div class="muntadaa-feature">
+                            <div class="feature-number">150+</div>
+                            <p>Experts en transformation digitale</p>
+                        </div>
+                        <div class="muntadaa-feature">
+                            <div class="feature-number">1000+</div>
+                            <p>Projets réalisés avec succès</p>
+                        </div>
+                        <div class="muntadaa-feature">
+                            <div class="feature-number">15+</div>
+                            <p>Années d'expérience au Maroc</p>
+                        </div>
+                    </div>
+
+                    <div class="muntadaa-services">
+                        <h4>Solutions Muntadaa</h4>
+                        <ul>
+                            <li><span class="check-icon">✓</span> <strong>Odoo ERP</strong> - Implémentation et personnalisation</li>
+                            <li><span class="check-icon">✓</span> <strong>Qualisol</strong> - Gestion BTP et suivi des chantiers</li>
+                            <li><span class="check-icon">✓</span> <strong>Edusol</strong> - Solution de gestion éducative</li>
+                            <li><span class="check-icon">✓</span> <strong>Diafasol</strong> - Gestion hôtelière complète</li>
+                            <li><span class="check-icon">✓</span> <strong>Travelsol</strong> - Optimisation des déplacements</li>
+                        </ul>
+                    </div>
+
+                    <a href="https://www.muntadaa.com" target="_blank" class="muntadaa-btn">
+                        Découvrir Muntadaa <i class="ri-arrow-right-line"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products" id="produits">
+        <div class="container">
+            <div class="section-title">
+                <h2>Notre Catalogue Matériel Informatique</h2>
+                <p>Équipements professionnels de qualité supérieure</p>
+            </div>
+
+            <div class="products-grid">
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1587831990711-23ca6441447b?w=400&h=300&fit=crop" alt="Ordinateur de Bureau" class="product-image">
+                    <h4>Ordinateurs de Bureau</h4>
+                    <p>PC professionnels haute performance équipés des derniers processeurs Intel/AMD, RAM jusqu'à 64GB, et cartes graphiques dédiées pour tous vos besoins professionnels</p>
+                </div>
+
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=400&h=300&fit=crop" alt="Ordinateur Portable" class="product-image">
+                    <h4>Ordinateurs Portables</h4>
+                    <p>Laptops professionnels ultralégers et puissants avec autonomie longue durée, écrans haute résolution et performances exceptionnelles pour la mobilité</p>
+                </div>
+
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=400&h=300&fit=crop" alt="Serveurs" class="product-image">
+                    <h4>Serveurs</h4>
+                    <p>Solutions serveur rack et tour pour infrastructure d'entreprise, avec redondance, haute disponibilité et capacités de stockage évolutives</p>
+                </div>
+
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1612815154858-60aa4c59eaa6?w=400&h=300&fit=crop" alt="Périphériques" class="product-image">
+                    <h4>Périphériques</h4>
+                    <p>Imprimantes multifonctions, scanners professionnels, écrans haute définition et accessoires de qualité pour optimiser votre productivité</p>
+                </div>
+
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1606904825846-647eb07f5be2?w=400&h=300&fit=crop" alt="Équipements Réseau" class="product-image">
+                    <h4>Équipements Réseau</h4>
+                    <p>Switches managés, routeurs professionnels, points d'accès WiFi 6 et solutions de sécurité réseau pour une infrastructure fiable et performante</p>
+                </div>
+
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?w=400&h=300&fit=crop" alt="Solutions de Stockage" class="product-image">
+                    <h4>Stockage</h4>
+                    <p>Disques durs haute capacité, SSD NVMe ultra-rapides, solutions NAS et systèmes de sauvegarde pour protéger et gérer vos données critiques</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="why-choose">
+        <div class="container">
+            <div class="section-title">
+                <h2>Meta Universelle en Chiffres</h2>
+                <p>Notre expertise au service de votre réussite</p>
+            </div>
+
+            <div class="why-grid">
+                <div class="why-item">
+                    <div class="stat-icon">📅</div>
+                    <div class="why-number">10+</div>
+                    <h4>Années d'Expérience</h4>
+                    <p>Une décennie d'expertise technologique au service de l'innovation</p>
+                </div>
+
+                <div class="why-item">
+                    <div class="stat-icon">🚀</div>
+                    <div class="why-number">500+</div>
+                    <h4>Projets Réalisés</h4>
+                    <p>Solutions déployées avec succès pour nos clients</p>
+                </div>
+
+                <div class="why-item">
+                    <div class="stat-icon">⭐</div>
+                    <div class="why-number">200+</div>
+                    <h4>Clients Satisfaits</h4>
+                    <p>Entreprises qui nous font confiance au quotidien</p>
+                </div>
+
+                <div class="why-item">
+                    <div class="stat-icon">🛡️</div>
+                    <div class="why-number">24/7</div>
+                    <h4>Support Disponible</h4>
+                    <p>Assistance technique continue pour votre tranquillité</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Prêt à Transformer Votre Entreprise ?</h2>
+            <p>Contactez-nous dès aujourd'hui pour discuter de votre projet et obtenir un devis personnalisé</p>
+            <div class="hero-buttons">
+                <a href="#" class="btn-primary" onclick="openContactModal(event)">
+                    <i class="ri-message-3-line"></i> Demander un Devis Gratuit
+                </a>
+                <a href="tel:+212706054067" class="btn-secondary">
+                    <i class="ri-phone-line"></i> Appelez-nous
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>Contactez-Nous</h2>
+                <p>Notre équipe est à votre écoute pour répondre à vos besoins</p>
+            </div>
+
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="ri-phone-line"></i>
+                        <div>
+                            <h4>Téléphone</h4>
+                            <p>+212 (0) 706 054 067</p>
+                            <p>Lun - Ven: 9h00 - 18h00</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <i class="ri-mail-line"></i>
+                        <div>
+                            <h4>Email</h4>
+                            <p>contact@metauniverselle.com</p>
+                            <p>jelhouma@muntadaa.com</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <i class="ri-map-pin-line"></i>
+                        <div>
+                            <h4>Adresse</h4>
+                            <p>Casablanca, Maroc</p>
+                            <p>En partenariat avec Muntadaa</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <i class="ri-global-line"></i>
+                        <div>
+                            <h4>Site Web</h4>
+                            <p>www.muntadaa.com</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="background: var(--pale-blue); padding: 3rem; border-radius: 20px;">
+                    <h3 style="color: var(--dark-blue); margin-bottom: 1.5rem;">Demande de Devis</h3>
+                    <p style="color: var(--text-light); margin-bottom: 2rem;">Remplissez ce formulaire et notre équipe vous contactera dans les plus brefs délais.</p>
+                    <a href="#" class="btn-primary" onclick="openContactModal(event)" style="display: inline-block; background: linear-gradient(135deg, var(--dark-blue), var(--sky-blue)); color: white; padding: 1rem 2rem;">
+                        <i class="ri-send-plane-line"></i> Ouvrir le Formulaire
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Meta Universelle</h3>
+                <p>Votre partenaire technologique de confiance pour le développement logiciel et la vente de matériel informatique.</p>
+                <p style="margin-top: 1rem;">En partenariat avec Muntadaa</p>
+            </div>
+
+            <div class="footer-section">
+                <h3>Services</h3>
+                <a href="#services">Développement Logiciel</a>
+                <a href="#produits">Matériel Informatique</a>
+                <a href="#services">Maintenance & Support</a>
+                <a href="#services">Consulting IT</a>
+            </div>
+
+            <div class="footer-section">
+                <h3>Liens Rapides</h3>
+                <a href="#accueil">Accueil</a>
+                <a href="#apropos">À Propos</a>
+                <a href="#contact">Contact</a>
+                <a href="muntdaaqr.html">Demander un Devis</a>
+            </div>
+
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <p><i class="ri-phone-line"></i> +212 (0) 706 054 067</p>
+                <p><i class="ri-mail-line"></i> contact@metauniverselle.com</p>
+                <p><i class="ri-map-pin-line"></i> Casablanca, Maroc</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2024 Meta Universelle - Tous droits réservés | En partenariat avec Muntadaa</p>
+        </div>
+    </footer>
+
+    <!-- Logo Cursor -->
+    <div id="logo-cursor" style="position: fixed; pointer-events: none; z-index: 9999; width: 40px; height: 40px; display: none;">
+        <img src="images/metalogo.png" alt="Meta Universelle" style="width: 100%; height: 100%; object-fit: contain;">
+    </div>
+
+    <!-- Contact Modal -->
+    <div class="modal-backdrop" id="contactModal">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <button class="modal-close" onclick="closeContactModal()">&times;</button>
+                <div class="modal-header">
+                    <h2>Contactez Meta Universelle</h2>
+                    <p>Remplissez ce formulaire et notre équipe vous contactera rapidement</p>
+                </div>
+                <div class="modal-body">
+                    <div class="google-form-container">
+                        <iframe 
+                            src="https://docs.google.com/forms/d/e/1FAIpQLSfC23Of4h_qhyLA92MQWBu2WWOlbp34JMw2zFkZIoWLCBkWOA/viewform?embedded=true" 
+                            width="100%" 
+                            height="600" 
+                            frameborder="0" 
+                            marginheight="0" 
+                            marginwidth="0">
+                            Chargement…
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href !== '#') {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                }
+            });
+        });
+
+        // Logo cursor
+        const logoCursor = document.getElementById('logo-cursor');
+        document.addEventListener('mousemove', (e) => {
+            logoCursor.style.left = e.clientX + 'px';
+            logoCursor.style.top = e.clientY + 'px';
+            logoCursor.style.display = 'block';
+        });
+
+        // Modal functions
+        function openContactModal(event) {
+            if (event) event.preventDefault();
+            const modal = document.getElementById('contactModal');
+            modal.classList.add('show');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeContactModal() {
+            const modal = document.getElementById('contactModal');
+            modal.classList.remove('show');
+            document.body.style.overflow = '';
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('contactModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeContactModal();
+            }
+        });
+
+        // Close modal with Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeContactModal();
+            }
+        });
+    </script>
+</body>
+</html>

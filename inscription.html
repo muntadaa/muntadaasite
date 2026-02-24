@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inscription - Muntadaa</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Base Styles */
+        :root {
+            --primary-color: #F37A1F;
+            --primary-dark: #ea580c;
+            --dark: #0f172a;
+            --light: #f8fafc;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f9f9f9;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        .site-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            padding: 10px 0;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-img {
+            height: 40px;
+            width: auto;
+        }
+
+        /* Main Content */
+        .main-content {
+            padding-top: 100px;
+            padding-bottom: 80px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h1 {
+            font-size: 2.5rem;
+            color: var(--dark);
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title h1:after {
+            content: '';
+            position: absolute;
+            width: 60px;
+            height: 3px;
+            background: var(--primary-color);
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .section-title p {
+            color: #666;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Form Styles */
+        .form-container {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            padding: 40px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            margin: 0 -15px;
+        }
+
+        .form-col {
+            flex: 1;
+            padding: 0 15px;
+            min-width: 250px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #333;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 16px;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(243, 122, 31, 0.2);
+            outline: none;
+        }
+
+        textarea.form-control {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+            cursor: pointer;
+            text-align: center;
+            width: 100%;
+            max-width: 250px;
+            margin: 20px auto 0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(243, 122, 31, 0.3);
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .form-col {
+                flex: 100%;
+                margin-bottom: 15px;
+            }
+
+            .section-title h1 {
+                font-size: 2rem;
+            }
+
+            .form-container {
+                padding: 25px;
+            }
+
+            .main-content {
+                padding-top: 80px;
+            }
+        }
+
+        /* Success Message */
+        .success-message {
+            display: none;
+            text-align: center;
+            padding: 30px;
+            background: #f0fdf4;
+            border: 1px solid #86efac;
+            border-radius: 8px;
+            color: #166534;
+            margin-top: 20px;
+        }
+
+        .success-message i {
+            font-size: 48px;
+            color: #22c55e;
+            margin-bottom: 15px;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="site-header">
+    <div class="container">
+        <nav class="navbar">
+            <div class="logo-container">
+                <a href="index.html" class="logo-main">
+                    <img src="images/logo-orange.png" alt="Muntadaa" class="logo-img">
+                </a>
+                <div class="service-logos">
+                    <a href="qualisol.html" class="service-logo" title="Qualisol">
+                        <img src="images/qualiso.png" alt="Qualisol" class="service-logo-img">
+                    </a>
+                    <a href="edusol.html" class="service-logo" title="Edusol">
+                        <img src="images/edu.png" alt="Edusol" class="service-logo-img">
+                    </a>
+                    <a href="travelsol.html" class="service-logo" title="TravelSol">
+                        <img src="images/travel.png" alt="TravelSol" class="service-logo-img">
+                    </a>
+                    <a href="diafasol.html" class="service-logo" title="Diafasol">
+                        <img src="images/travel.png" alt="Diafasol" class="service-logo-img">
+                    </a>
+                </div>
+            </div>
+        </nav>
+    </div>
+</header>
+
+<style>
+/* Update existing header styles */
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+    justify-content: space-between;
+}
+
+.logo-main {
+    flex-shrink: 0;
+}
+
+.logo-img {
+    height: 50px;  /* Larger size for main logo */
+    width: auto;
+    transition: var(--transition);
+}
+
+.service-logos {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    flex-grow: 1;
+}
+
+.service-logo-img {
+    height: 30px;  /* Smaller size for service logos */
+    width: auto;
+    opacity: 0.8;
+    transition: var(--transition);
+}
+
+.service-logo:hover .service-logo-img {
+    opacity: 1;
+    transform: translateY(-2px);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .logo-container {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .logo-img {
+        height: 40px;
+    }
+    
+    .service-logos {
+        justify-content: center;
+        width: 100%;
+    }
+    
+    .service-logo-img {
+        height: 25px;
+    }
+}
+
+@media (max-width: 480px) {
+    .service-logos {
+        gap: 8px;
+    }
+    
+    .service-logo-img {
+        height: 20px;
+    }
+}
+</style>
+
+    <!-- Main Content -->
+   <main class="main-content">
+    <div class="container">
+        <div class="section-title">
+         <h1><span class="highlight">Rejoignez l'Excellence</span> avec <img src="images/logo-orange.png" alt="Muntadaa" class="logo-inline"></h1>
+            <p class="subtitle">Démarrez votre transformation digitale dès aujourd'hui et bénéficiez d'un accompagnement personnalisé</p>
+        </div>
+<style>.logo-inline {
+    height: 1.2em;
+    vertical-align: middle;
+    margin-left: 10px;
+    margin-top: -5px;
+}
+
+@media (max-width: 768px) {
+    .logo-inline {
+        height: 1em;
+        margin-left: 5px;
+    }
+}</style>
+        <div class="form-container">
+            <div class="form-header">
+                <div class="form-badge">OFFRE SPÉCIALE</div>
+                <h2>Demandez votre démonstration gratuite</h2>
+                <p>Remplissez le formulaire ci-dessous et notre équipe vous contactera sous 24h pour une consultation personnalisée.</p>
+            </div>
+            
+            <form id="inscriptionForm" action="https://contact.muntadaa.com/qualiprospect" method="POST">
+                <div class="form-row">
+                    <div class="form-col">
+                        <div class="form-group">
+                            <div class="input-with-icon">
+                                <i class="fas fa-user"></i>
+                                <input type="text" id="nom" name="nom" class="form-control" placeholder="Votre nom complet *" required>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-col">
+                        <div class="form-group">
+                            <div class="input-with-icon">
+                                <i class="fas fa-envelope"></i>
+                                <input type="email" id="email" name="email" class="form-control" placeholder="Votre email professionnel *" required>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-col">
+                        <div class="form-group">
+                            <div class="input-with-icon">
+                                <i class="fas fa-phone-alt"></i>
+                                <input type="tel" id="telephone" name="telephone" class="form-control" placeholder="Votre numéro de téléphone *" required>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-col">
+                        <div class="form-group">
+                            <div class="input-with-icon">
+                                <i class="fas fa-building"></i>
+                                <input type="text" id="entreprise" name="entreprise" class="form-control" placeholder="Nom de votre entreprise">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="input-with-icon">
+                        <i class="fas fa-comment-dots"></i>
+                        <textarea id="message" name="message" class="form-control" placeholder="Parlez-nous de votre projet..."></textarea>
+                    </div>
+                </div>
+
+                <div class="form-footer">
+                    <button type="submit" class="btn">
+                        <span class="btn-text">DÉMARRER MAINTENANT</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                    <div class="form-assurance">
+                        <i class="fas fa-lock"></i>
+                        <span>Vos données sont sécurisées et ne seront jamais partagées</span>
+                    </div>
+                </div>
+            </form>
+
+            <div class="success-message" id="successMessage">
+                <div class="success-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h3>Félicitations !</h3>
+                <p>Votre demande a bien été enregistrée. Un conseiller vous contactera dans les plus brefs délais.</p>
+                <button class="btn btn-outline" id="newRequest">Nouvelle demande</button>
+            </div>
+        </div>
+
+        <div class="trust-badges">
+            <div class="trust-item">
+                <i class="fas fa-shield-alt"></i>
+                <span>Sécurité des données</span>
+            </div>
+            <div class="trust-item">
+                <i class="fas fa-headset"></i>
+                <span>Support 7j/7</span>
+            </div>
+            <div class="trust-item">
+                <i class="fas fa-star"></i>
+                <span>+1000 clients satisfaits</span>
+            </div>
+        </div>
+    </div>
+</main>
+
+<style>
+/* Update existing styles */
+.main-content {
+    padding: 120px 0 80px;
+    background: linear-gradient(135deg, #f9f9ff 0%, #f0f4ff 100%);
+}
+
+.section-title h1 {
+    font-size: 2.8rem;
+    font-weight: 800;
+    color: #1a202c;
+    margin-bottom: 15px;
+    line-height: 1.2;
+}
+
+.section-title .highlight {
+    color: var(--primary-color);
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    color: #4a5568;
+    max-width: 700px;
+    margin: 0 auto 40px;
+}
+
+.form-container {
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    padding: 0;
+    max-width: 900px;
+    overflow: hidden;
+    margin-bottom: 50px;
+}
+
+.form-header {
+    background: linear-gradient(135deg, #F37A1F 0%, #f97316 100%);
+    color: white;
+    padding: 30px 40px;
+    text-align: center;
+}
+
+.form-badge {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.2);
+    padding: 6px 16px;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+}
+
+.form-header h2 {
+    margin: 0 0 10px;
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+.form-header p {
+    margin: 0;
+    opacity: 0.9;
+    font-size: 1.05rem;
+}
+
+.form-container form {
+    padding: 40px;
+}
+
+.input-with-icon {
+    position: relative;
+}
+
+.input-with-icon i {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #a0aec0;
+    font-size: 1.1rem;
+}
+
+.input-with-icon .form-control {
+    padding-left: 45px;
+}
+
+.form-control {
+    border: 2px solid #e2e8f0;
+    transition: all 0.3s ease;
+    height: 50px;
+    font-size: 1rem;
+}
+
+.form-control:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(243, 122, 31, 0.2);
+}
+
+textarea.form-control {
+    min-height: 140px;
+    padding-top: 15px;
+}
+
+.form-footer {
+    text-align: center;
+    margin-top: 30px;
+}
+
+.btn {
+    background: linear-gradient(135deg, #F37A1F 0%, #f97316 100%);
+    border: none;
+    padding: 15px 35px;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 8px;
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    max-width: 300px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.btn i {
+    margin-left: 10px;
+    transition: transform 0.3s ease;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(243, 122, 31, 0.3);
+}
+
+.btn:hover i {
+    transform: translateX(5px);
+}
+
+.form-assurance {
+    margin-top: 20px;
+    font-size: 0.85rem;
+    color: #718096;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.form-assurance i {
+    color: #48bb78;
+}
+
+.trust-badges {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin-top: 50px;
+}
+
+.trust-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: white;
+    padding: 15px 25px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+}
+
+.trust-item i {
+    font-size: 1.5rem;
+    color: var(--primary-color);
+}
+
+.trust-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Success message styles */
+.success-message {
+    display: none;
+    text-align: center;
+    padding: 50px 30px;
+}
+
+.success-icon {
+    font-size: 5rem;
+    color: #22c55e;
+    margin-bottom: 20px;
+}
+
+.success-message h3 {
+    font-size: 2rem;
+    color: #1a202c;
+    margin-bottom: 15px;
+}
+
+.success-message p {
+    color: #4a5568;
+    font-size: 1.1rem;
+    max-width: 600px;
+    margin: 0 auto 30px;
+}
+
+.btn-outline {
+    background: transparent;
+    border: 2px solid var(--primary-color);
+    color: var(--primary-color);
+    padding: 12px 30px;
+}
+
+.btn-outline:hover {
+    background: var(--primary-color);
+    color: white;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .section-title h1 {
+        font-size: 2.2rem;
+    }
+    
+    .form-container {
+        padding: 0;
+    }
+    
+    .form-header {
+        padding: 25px 20px;
+    }
+    
+    .form-container form {
+        padding: 30px 20px;
+    }
+    
+    .trust-badges {
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+    }
+}
+</style>
+
+<script>
+document.getElementById('inscriptionForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    
+    try {
+        const formData = new FormData(this);
+        const response = await fetch(this.action, {
+            method: 'POST',
+            body: formData,
+            headers: {
+                'Accept': 'application/json'
+            }
+        });
+        
+        if (response.ok) {
+            // Show success message
+            this.style.display = 'none';
+            document.getElementById('successMessage').style.display = 'block';
+            document.getElementById('successMessage').scrollIntoView({ behavior: 'smooth' });
+        } else {
+            throw new Error('Network response was not ok');
+        }
+    } catch (error) {
+        alert('Une erreur est survenue. Veuillez réessayer plus tard.');
+        console.error('Error:', error);
+    }
+});
+
+// Handle new request button
+document.getElementById('newRequest')?.addEventListener('click', function() {
+    document.getElementById('inscriptionForm').style.display = 'block';
+    document.getElementById('successMessage').style.display = 'none';
+    document.getElementById('inscriptionForm').reset();
+    document.getElementById('inscriptionForm').scrollIntoView({ behavior: 'smooth' });
+});
+</script>
+
+    <script>
+        document.getElementById('inscriptionForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Show success message
+            document.getElementById('successMessage').style.display = 'block';
+            
+            // Reset form
+            this.reset();
+            
+            // Scroll to success message
+            document.getElementById('successMessage').scrollIntoView({ behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>
